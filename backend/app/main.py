@@ -37,6 +37,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="Collaborative Docs API", lifespan=lifespan)
 
 allowed_origins = [
+    "https://colab-docs-editor.vercel.app",
     "http://localhost:5173",
     "http://127.0.0.1:5173",
 ]
@@ -50,6 +51,7 @@ if frontend_url:
 app.add_middleware(
     CORSMiddleware,
     allow_origins=allowed_origins,
+    allow_origin_regex=r"https://colab-docs-editor-.*\.vercel\.app",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
